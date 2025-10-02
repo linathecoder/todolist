@@ -1,0 +1,18 @@
+<h2>Liste des tâches à faire</h2>
+
+<input [(ngModel)]="newTask" placeholder="Ajouter ou éditer une tâche" />
+<button (click)="addTask()">
+  {{ editIndex === null ? "Ajouter" : "Sauvegarder" }}
+</button>
+
+<ul>
+  @for (todo of todos; track todo.id; let i = $index) {
+    @if (todo.state === "pending") {
+      <li>
+        {{todo.task}}
+        <button (click)="editTask(i)">Éditer</button>
+        <button (click)="deleteTask(i)">Supprimer</button>
+      </li>
+    }
+  }
+</ul>
