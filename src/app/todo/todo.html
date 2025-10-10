@@ -1,18 +1,44 @@
-<h2>Liste des tâches à faire</h2>
+<header>
+  <h2>Liste des tâches à faire :</h2>
+</header>
 
-<input [(ngModel)]="newTask" placeholder="Ajouter ou éditer une tâche" />
-<button (click)="addTask()">
-  {{ editIndex === null ? "Ajouter" : "Sauvegarder" }}
-</button>
+<section id="addSection">
+  <button class="btn btn-success" (click)="setAction('add')">Ajouter une tâche</button>
+  <app-add-task
+    *ngIf="action === 'add'"
+    (taskAdded)="addTask($event)"
+    (cancel)="setAction('')">
+  </app-add-task>
+</section>
 
-<ul>
-  @for (todo of todos; track todo.id; let i = $index) {
-    @if (todo.state === "pending") {
-      <li>
-        {{todo.task}}
-        <button (click)="editTask(i)">Éditer</button>
-        <button (click)="deleteTask(i)">Supprimer</button>
-      </li>
-    }
-  }
-</ul>
+<section id="editSection">
+  <app-edit-task
+    *ngIf="action === 'edit'"
+    [task]="taskToEdit"
+    (taskEdited)="editTask($event)"
+    (cancel)="setAction('')">
+  </app-edit-task>
+</section>
+
+<section id="listSection">
+  <table class="table">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Tâche</th>
+        <th>État</th>
+        <th>Éditer</th>
+        <th>Supprimer</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let todo of todos">
+        <td>{{ todo.id }}</td>
+        <td>{{ todo.task }}</td>
+        <td>{{ todo.state }}</td>
+        <td><button class="btn btn-primary" (click)="showTaskToEdit(todo)">Éditer</button></td>
+        <td><button class="btn btn-danger" (click)="deleteTask(todo.id)">Supprimer</button></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
